@@ -30,4 +30,32 @@
 
 # 编译简化
 ```makefile
+#bsp\qemu-virt64-aarch64\Makefile
+scons:=python -m SCons -j4
+
+all:
+	@$(scons)
+
+clean:
+	@$(scons) -c
+
+copy:
+	@$(scons) --copy -s
+
+menuconfig:
+	@$(scons) --menuconfig
+
+rebuild:
+	@$(scons) -c
+	@$(scons)
+
 ```
+
+# 编译器指定
+
+```cmd
+$env:RTT_EXEC_PATH = 'C:\Program Files (x86)\Arm GNU Toolchain aarch64-none-elf\14.3 rel1\bin'
+echo $env:RTT_EXEC_PATH
+make
+```
+
