@@ -59,3 +59,15 @@ echo $env:RTT_EXEC_PATH
 make
 ```
 
+# 调试
+```cmd
+# 安装msys2
+# 进入msys2 MSYS
+# pacman -Syu
+# pacman -S mingw-w64-ucrt-x86_64-gdb-multiarch
+
+gdb-multiarch rtthread.elf -ex 'target remote :1234' `
+-ex "shell chcp 65001" `
+-ex "source .gdbinit" `
+-ex "dashboard -layout breakpoints assembly source stack variables"
+```
