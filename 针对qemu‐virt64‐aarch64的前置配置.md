@@ -66,8 +66,18 @@ make
 # pacman -Syu
 # pacman -S mingw-w64-ucrt-x86_64-gdb-multiarch
 
-gdb-multiarch rtthread.elf -ex 'target remote :1234' `
+gdb-multiarch bsp/qemu-virt64-aarch64/rtthread.elf -ex 'target remote :1234' `
 -ex "shell chcp 65001" `
 -ex "source .gdbinit" `
 -ex "dashboard -layout breakpoints assembly source stack variables"
+```
+
+
+```cmd
+@echo off
+```
+
+# 反汇编
+```cmd
+aarch64-none-elf-objdump -d .\bsp\qemu-virt64-aarch64\rtthread.elf
 ```
