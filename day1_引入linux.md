@@ -66,16 +66,13 @@ hyp_hvc_cpu_on:
 # 提取虚拟板的完整设备树
 
 ```bat
-qemu-system-aarch64 ^                                                                                                                      
-  -M virt,gic-version=2,virtualization=on,secure=on,dumpdtb=qemu-full.dtb ^                                                                  
-  -cpu cortex-a53 ^                                                                                                                          
-  -m 256M ^                                                                                                                                  
-  -smp 4 ^                                                                                                                                   
-  -nographic ^                                                                                                                               
-  -serial mon:stdio ^                                                                                                                        
-  -chardev socket,host=127.0.0.1,port=2333,server=on,wait=off,telnet=on,id=linux_console ^                                                   
-  -device virtio-serial-device,bus=virtio-mmio-bus.0 ^                                                                                       
-  -device virtconsole,chardev=linux_console ^                                                                                                
-  -drive if=none,file=ubuntu-rootfs.img,format=raw,id=vdisk0 ^                                                                               
-  -device virtio-blk-device,drive=vdisk0,bus=virtio-mmio-bus.1         
+# bsp\qemu-virt64-aarch64\dump_dtb.bat
+qemu-system-aarch64 ^
+  -M virt,gic-version=2,virtualization=on,secure=on,dumpdtb=all.dtb ^
+  -cpu cortex-a53 ^
+  -m 256M ^
+  -smp 4
+
+
+dtc -I dtb -O dts -o all.dts all.dtb      
 ```
