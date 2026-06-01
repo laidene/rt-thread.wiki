@@ -92,7 +92,7 @@ dtc -I dtb -O dts -o all.dts all.dtb
 	};
 
 // linux.dts
-	memory@40000000 {
+	memory@48000000{
 		reg = <0x00 0x48000000 0x00 0x8000000>;
 		device_type = "memory";
 	};
