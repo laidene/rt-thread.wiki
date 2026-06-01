@@ -76,3 +76,42 @@ qemu-system-aarch64 ^
 
 dtc -I dtb -O dts -o all.dts all.dtb      
 ```
+
+```dts
+// all.dts
+        //起始地址 0x40000000 大小0x10000000
+	memory@40000000 {
+		reg = <0x00 0x40000000 0x00 0x10000000>;
+		device_type = "memory";
+	};
+
+// rtt.dts
+	memory@40000000 {
+		reg = <0x00 0x40000000 0x00 0x8000000>;
+		device_type = "memory";
+	};
+
+// linux.dts
+	memory@40000000 {
+		reg = <0x00 0x48000000 0x00 0x8000000>;
+		device_type = "memory";
+	};
+
+// rtt.dts 删除mmio
+
+// linux.dts
+	virtio_mmio@a000000 {
+		dma-coherent;
+		interrupts = <0x00 0x10 0x01>;
+		reg = <0x00 0xa000000 0x00 0x200>;
+		compatible = "virtio,mmio";
+	};
+
+	virtio_mmio@a000200 {
+		dma-coherent;
+		interrupts = <0x00 0x11 0x01>;
+		reg = <0x00 0xa000200 0x00 0x200>;
+		compatible = "virtio,mmio";
+	};
+```
+
