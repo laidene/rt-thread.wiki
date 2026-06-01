@@ -113,5 +113,131 @@ dtc -I dtb -O dts -o all.dts all.dtb
 		reg = <0x00 0xa000200 0x00 0x200>;
 		compatible = "virtio,mmio";
 	};
+
+// all.dts
+	cpus {
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+
+		cpu-map {
+
+			socket0 {
+
+				cluster0 {
+
+					core0 {
+						cpu = <0x8004>;
+					};
+
+					core1 {
+						cpu = <0x8003>;
+					};
+
+					core2 {
+						cpu = <0x8002>;
+					};
+
+					core3 {
+						cpu = <0x8001>;
+					};
+				};
+			};
+		};
+
+		cpu@0 {
+			phandle = <0x8004>;
+			reg = <0x00>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a53";
+			device_type = "cpu";
+		};
+
+		cpu@1 {
+			phandle = <0x8003>;
+			reg = <0x01>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a53";
+			device_type = "cpu";
+		};
+
+		cpu@2 {
+			phandle = <0x8002>;
+			reg = <0x02>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a53";
+			device_type = "cpu";
+		};
+
+		cpu@3 {
+			phandle = <0x8001>;
+			reg = <0x03>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a53";
+			device_type = "cpu";
+		};
+	};
+
+// rtt.dts
+cpus {
+      #size-cells = <0x00>;
+      #address-cells = <0x01>;
+
+      cpu-map {
+          socket0 {
+              cluster0 {
+                  core0 { cpu = <0x8001>; };
+                  core1 { cpu = <0x8002>; };
+              };
+          };
+      };
+
+      cpu@0 {
+          phandle = <0x8001>;
+          reg = <0x00>;
+          enable-method = "psci";
+          compatible = "arm,cortex-a53";
+          device_type = "cpu";
+      };
+
+      cpu@1 {
+          phandle = <0x8002>;
+          reg = <0x01>;
+          enable-method = "psci";
+          compatible = "arm,cortex-a53";
+          device_type = "cpu";
+      };
+  };
+
+// linux.dts
+
+cpus {
+    #size-cells = <0x00>;
+    #address-cells = <0x01>;
+
+    cpu-map {
+        socket0 {
+            cluster0 {
+                core0 { cpu = <0x8001>; };
+                core1 { cpu = <0x8002>; };
+            };
+        };
+    };
+
+    cpu@2 {
+        phandle = <0x8001>;
+        reg = <0x02>;
+        enable-method = "psci";
+        compatible = "arm,cortex-a53";
+        device_type = "cpu";
+    };
+
+    cpu@3 {
+        phandle = <0x8002>;
+        reg = <0x03>;
+        enable-method = "psci";
+        compatible = "arm,cortex-a53";
+        device_type = "cpu";
+    };
+};
 ```
 
