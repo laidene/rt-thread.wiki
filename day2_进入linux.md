@@ -61,3 +61,12 @@ CONFIG_RT_CPUS_NR=2
 // bsp\qemu-virt64-aarch64\drivers\drv_virtio.c
 //INIT_DEVICE_EXPORT(rt_virtio_devices_init);
 ```
+
+# 查看linux的内存魔数
+```shell
+x/16bx 0x48200000
+x/4bx 0x4f000000
+```
+
+<img width="1382" height="728" alt="image" src="https://github.com/user-attachments/assets/4567e4fb-d653-41a4-9a98-79355d0dd244" />
+<img width="1195" height="635" alt="image" src="https://github.com/user-attachments/assets/a61260e9-0ca0-4ad0-a1ff-5c415da1f8cc" />
