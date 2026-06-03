@@ -9,3 +9,10 @@
 # 开启stage-2
 Guest GICC IPA 0x08010000-0x0801ffff maps to real GICV
 Guest GICD IPA 0x08000000 deliberately stays unmapped
+```c
+L0 index = (vaddr >> 39) & 0x1ff
+L0 index = (vaddr >> 30) & 0x1ff
+L0 index = (vaddr >> 21) & 0x1ff
+L0 index = (vaddr >> 1)  & 0x1ff
+offset   =  vaddr        & 0xfff
+```
