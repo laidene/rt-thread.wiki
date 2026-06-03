@@ -16,3 +16,10 @@ L2 index = (vaddr >> 21) & 0x1ff
 L3 index = (vaddr >> 1)  & 0x1ff
 offset   =  vaddr        & 0xfff
 ```
+
+
+linux地址
+    1 内存地址 0x08000000-0x48000000
+    2 mmio地址 0x0a000000
+    3 gicd和gicc 0x08000000-0x0801ffff
+0x48000000 的 l1_index =1
